@@ -1,0 +1,32 @@
+{
+ "schema": "her_heart.causal.v1",
+ "version": 1,
+ "nodes": [
+  {
+   "node_id": "node_1",
+   "kind": "event",
+   "text": "主人说我唱歌还需要练",
+   "created_at": 1000.0,
+   "importance": 7,
+   "last_accessed": 1000.0,
+   "evidence": [],
+   "keywords": [
+    "主人",
+    "人说",
+    "唱歌",
+    "我唱",
+    "歌还",
+    "要练",
+    "说我",
+    "还需",
+    "需要"
+   ],
+   "event_type": "critique"
+  }
+ ],
+ "trigger_curr": 13.0,
+ "trigger_max": 20.0,
+ "ele_count": 1,
+ "next_id": 1,
+ "updated_at": 1794239526.589
+}

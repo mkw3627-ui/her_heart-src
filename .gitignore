@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.bak*
+data/*.jsonl
+data/*.json.tmp
+data/state.json
+data/causal_memory.json
+data/experience_growth_v1.json
+data/perception_cursor.json
+data/activity_stream.jsonl
+data/memory_inventory_*
+_demo_backup_*/
+run_reconcile*.json

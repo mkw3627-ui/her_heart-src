@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "tier": "mid",
+  "whitelist": [],
+  "rejects": {},
+  "ledger": {},
+  "cooldowns": {
+    "music.practice": 1600.0
+  },
+  "intents": [],
+  "pending_asks": {},
+  "last_speech_at": 0.0,
+  "last_tick": 1300.0,
+  "tick": 1
+}

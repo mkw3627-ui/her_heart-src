@@ -1,0 +1,74 @@
+[plugin]
+id = "her_heart"
+name = "她的心"
+description = "她的选择引擎：把感知、心境与成长账本收束成一条意图队列，自己决定做什么、什么时候做、哪些只记在心里。引擎（engine.choice.choice_tick）未就位时插件照常加载，只返回 engine not ready。"
+short_description = "性格与取舍：让她自己决定做什么、什么时候开口、什么时候忍住。"
+keywords = ["选择", "意图", "主动", "心境", "决策", "取舍", "agent", "choice", "intention", "bdi"]
+version = "0.1.0"
+type = "plugin"
+entry = "plugin.plugins.her_heart:HerHeartPlugin"
+
+[plugin.author]
+name = "Local N.E.K.O. Plugin"
+
+[plugin.sdk]
+recommended = ">=0.1.0,<0.2.0"
+supported = ">=0.1.0,<0.3.0"
+
+[plugin_runtime]
+enabled = true
+auto_start = true
+timeout = 45
+startup_failure = "warn"
+
+# 心流层性格参数（H03）：0~1，缺省 0.5。改了要 reload 插件才生效。
+#   clingy 黏人度 / grudge 记仇度 / pride 嘴硬度 / volatility 波动性 /
+#   security 安全感 / expressive 外露度
+# tier 强度档：gentle 温和 / real 真实（默认）/ harsh 虐心
+# max_cold_hours 冷战上限（H12）：负面情绪持续超过这么多小时就强制软化；0 = 不启用。
+[heart]
+clingy = 0.5
+grudge = 0.5
+pride = 0.5
+volatility = 0.5
+security = 0.5
+expressive = 0.5
+tier = "real"
+max_cold_hours = 12
+
+# 入口声明必须与代码里的 @plugin_entry 一一对应（漏写会 PluginEntryNotFoundError）
+[[plugin.entries]]
+id = "her_heart_status"
+name = "她的心引擎状态"
+description = "只读：引擎是否已就位、周期计数、最近一次决策摘要与数据文件位置。"
+input_schema = { type = "object", properties = {} }
+
+[[plugin.entries]]
+id = "her_heart_choose"
+name = "让她做一次选择"
+description = "立即跑一次选择引擎，返回动作列表（do / ask / log）与新的持久化状态；引擎未就位时返回 ok=false / engine not ready。"
+input_schema = { type = "object", properties = { perceptions = { type = "object" } } }
+
+[[plugin.entries]]
+id = "her_heart_reconcile"
+name = "和她和好"
+description = "主人主动求和：张力归零、动量到下限、负面片段转软化；只改心状态，不产生任何外显动作。"
+input_schema = { type = "object", properties = {} }
+
+[[plugin.entries]]
+id = "her_heart_log_tail"
+name = "最近的选择记录"
+description = "只读：返回 data/decision_log.jsonl 里最近若干条周期决策记录。"
+input_schema = { type = "object", properties = { limit = { type = "integer", default = 20, minimum = 1, maximum = 200 } } }
+
+[[plugin.entries]]
+id = "her_heart_mood"
+name = "她此刻的心境"
+description = "只读：返回最新心境 v2 快照（心境/强度/混合措辞/来源/倾向），无副作用。"
+input_schema = { type = "object", properties = {} }
+
+[[plugin.entries]]
+id = "her_heart_action_outcome"
+name = "回传执行结果"
+description = "把外部执行结果记进成长账本与决策日志回执（挂到最近未回执的同名动作；找不到则追加独立条目）。"
+input_schema = { type = "object", properties = { action = { type = "string" }, ok = { type = "boolean" }, detail = { type = "string" } }, required = ["action", "ok"] }
